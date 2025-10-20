@@ -1,0 +1,23 @@
+<header class="navbar-insti">
+  <div class="logo">
+    <a routerLink="/">
+      <img src="logo.png" alt="IESTP Quirones Logo"> 
+    </a>
+  </div>
+  
+  <nav class="nav-links">
+    @for (link of links; track link.route) {
+      <a [routerLink]="link.route" routerLinkActive="active-link">{{ link.name }}</a>
+    }
+  </nav>
+
+  <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+
+  @if (isMenuOpen) {
+    <div class="mobile-menu">
+      @for (link of links; track link.route) {
+        <a [routerLink]="link.route" (click)="toggleMenu()">{{ link.name }}</a>
+      }
+    </div>
+  }
+</header>

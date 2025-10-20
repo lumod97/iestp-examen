@@ -1,0 +1,36 @@
+.noticias-grid {
+  display: grid;
+  gap: 20px;
+  padding: 20px 0;
+  grid-template-columns: 1fr; 
+}
+
+.card-noticia {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 15px;
+  }
+}
+
+@media (min-width: 600px) {
+  .noticias-grid {
+    grid-template-columns: repeat(2, 1fr); 
+  }
+}
+
+@media (min-width: 992px) {
+  .noticias-grid {
+    grid-template-columns: repeat(3, 1fr); 
+  }
+}

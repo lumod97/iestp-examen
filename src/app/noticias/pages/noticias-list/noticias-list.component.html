@@ -1,0 +1,23 @@
+<section class="container noticias-page">
+  <h2>Últimas Noticias Institucionales</h2>
+
+  @if (isLoading) {
+    <p>Cargando noticias...</p>
+  } @else if (noticias.length === 0) {
+    <p>No hay noticias disponibles en este momento.</p>
+  } @else {
+    <div class="noticias-grid">
+      @for (noticia of noticias; track noticia.id) {
+        <div class="card-noticia">
+          <img [src]="noticia.imagenUrl" [alt]="noticia.titulo">
+          <div class="card-body">
+            <h3>{{ noticia.titulo }}</h3>
+            <p>{{ noticia.resumen }}</p>
+            <span class="fecha">{{ noticia.fechaPublicacion | date:'longDate' }}</span>
+            <a [routerLink]="['/noticias', noticia.id]" class="btn-leer-mas">Leer más</a>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

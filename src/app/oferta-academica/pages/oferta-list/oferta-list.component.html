@@ -1,0 +1,28 @@
+<section class="container oferta-academica-page">
+  <div class="header-oferta">
+    <h1>Nuestra Oferta Académica</h1>
+    <p>Conoce las carreras profesionales técnicas de 3 años que tenemos para ti.</p>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-spinner">Cargando carreras...</div>
+  } @else if (carreras.length === 0) {
+    <div class="no-results">No se encontraron carreras disponibles en este momento.</div>
+  } @else {
+    <div class="carreras-grid">
+      @for (carrera of carreras; track carrera.id) {
+        <div class="card-carrera">
+          <img [src]="carrera.imagenUrl" [alt]="'Imagen de ' + carrera.nombre">
+          <div class="card-body">
+            <h3>{{ carrera.nombre }}</h3>
+            <p class="duracion">Duración: {{ carrera.duracion }} Semestres</p>
+            <p class="resumen">{{ carrera.resumen }}</p>
+            <a [routerLink]="['/oferta', carrera.id]" class="btn-ver-detalle">
+              Ver Perfil y Detalle
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

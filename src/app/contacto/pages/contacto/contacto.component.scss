@@ -1,0 +1,136 @@
+$color-principal: #003366; 
+$color-secundario: #FFCC00;
+$color-error: #dc3545;
+$color-success: #28a745; 
+
+.contacto-page {
+    padding: 30px 0;
+}
+
+.contacto-grid {
+    display: grid;
+    gap: 40px;
+    grid-template-columns: 1fr;
+    padding-top: 20px;
+}
+
+@media (min-width: 992px) {
+    .contacto-grid {
+        grid-template-columns: 1.5fr 1fr;    }
+}
+
+.info-mapa {
+    h2 {
+        color: $color-principal;
+        margin-bottom: 20px;
+    }
+    .datos-contacto {
+        margin-bottom: 30px;
+        p {
+            font-size: 1.1em;
+            margin: 8px 0;
+            line-height: 1.4;
+        }
+    }
+    .mapa-wrapper {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        iframe {
+            display: block;
+        }
+    }
+}
+
+.formulario-wrapper {
+    background-color: #f8f8f8;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+
+    h2 {
+        margin-top: 0;
+        margin-bottom: 25px;
+    }
+}
+
+.form-group {
+    margin-bottom: 20px;
+    
+    label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 5px;
+        color: $color-principal;
+        font-size: 0.95em;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 1em;
+        transition: border-color 0.3s;
+
+        &:focus {
+            border-color: $color-secundario;
+            outline: none;
+        }
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+}
+
+.alert {
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.success {
+    background-color: lighten($color-success, 40%);
+    color: $color-success;
+    border: 1px solid $color-success;
+}
+
+.error {
+    background-color: lighten($color-error, 35%);
+    color: $color-error;
+    border: 1px solid $color-error;
+}
+
+.error-message {
+    color: $color-error;
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: block;
+}
+
+.btn-submit {
+    background-color: $color-secundario;
+    color: $color-principal;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    width: 100%;
+
+    &:hover:not(:disabled) {
+        background-color: darken($color-secundario, 10%);
+    }
+
+    &:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+}

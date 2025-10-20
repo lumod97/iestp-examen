@@ -1,1 +1,64 @@
-/* You can add global styles to this file, and also import other style files */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+$color-principal: #003366;
+$color-secundario: #FFCC00;
+$color-texto: #333;
+$color-fondo-claro: #f8f8f8;
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: $color-texto;
+    background-color: white;
+}
+
+h1, h2, h3 {
+    font-family: 'Georgia', serif;
+    color: $color-principal;
+    margin-bottom: 0.5em;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    font-weight: bold;
+    border: none;
+    margin: 5px;
+}
+
+.btn-primary {
+    background-color: $color-secundario;
+    color: $color-principal;
+    &:hover {
+        background-color: darken($color-secundario, 10%);
+    }
+}
+
+.btn-secondary {
+    background-color: $color-principal;
+    color: white;
+    border: 1px solid white;
+    &:hover {
+        background-color: lighten($color-principal, 10%);
+    }
+}

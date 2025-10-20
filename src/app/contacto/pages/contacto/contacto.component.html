@@ -1,0 +1,79 @@
+<section class="container contacto-page">
+  <h1>Contacto y Ubicación</h1>
+  <p>Si tienes alguna pregunta sobre admisiones, carreras o servicios, no dudes en contactarnos.</p>
+
+  <div class="contacto-grid">
+    
+    <div class="info-mapa">
+      <h2>Encuéntranos</h2>
+      <div class="datos-contacto">
+        <p>📍 **Dirección Principal: Av. Tumbes Norte N°1228 – Zona Urbana</p>
+        <p>📞 **Teléfono: 072-782409</p>
+      </div>
+
+      <div class="mapa-wrapper">
+        <iframe 
+          src="https://maps.google.com/intl/es/" 
+          width="100%" height="300" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="formulario-wrapper">
+      <h2>Envíanos un Mensaje</h2>
+
+      @if (envioExitoso) {
+        <div class="alert success">¡Gracias! Tu mensaje ha sido enviado correctamente.</div>
+      }
+      @if (envioError) {
+        <div class="alert error">Ocurrió un error al enviar el mensaje. Por favor, inténtalo de nuevo.</div>
+      }
+
+      <form [formGroup]="contactoForm" (ngSubmit)="onSubmit()">
+        
+        <div class="form-group">
+          <label for="nombre">Nombre Completo *</label>
+          <input id="nombre" type="text" formControlName="nombre">
+          @if (contactoForm.get('nombre')?.invalid && contactoForm.get('nombre')?.touched) {
+            <span class="error-message">El nombre es obligatorio y debe tener al menos 3 caracteres.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="correo">Correo Electrónico *</label>
+          <input id="correo" type="email" formControlName="correo">
+          @if (contactoForm.get('correo')?.invalid && contactoForm.get('correo')?.touched) {
+            <span class="error-message">Introduce un correo electrónico válido.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="asunto">Asunto *</label>
+          <input id="asunto" type="text" formControlName="asunto">
+          @if (contactoForm.get('asunto')?.invalid && contactoForm.get('asunto')?.touched) {
+            <span class="error-message">El asunto es obligatorio.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" formControlName="mensaje"></textarea>
+          @if (contactoForm.get('mensaje')?.invalid && contactoForm.get('mensaje')?.touched) {
+            <span class="error-message">El mensaje es obligatorio y debe tener al menos 10 caracteres.</span>
+          }
+        </div>
+
+        <button type="submit" [disabled]="!contactoForm.valid || enviando" class="btn-submit">
+          @if (enviando) {
+            Enviando...
+          } @else {
+            Enviar Mensaje
+          }
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
